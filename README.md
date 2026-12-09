@@ -6,7 +6,7 @@ Static site for <https://homeoremedica.com>, presenting the Android app along wi
 
 Everything served to visitors lives under `public/` with no build step or npm dependencies. Run `npm run dev` to serve the site locally on `http://127.0.0.1:5173`.
 
-The two Android demo frames on the landing page automatically switch from static previews to playable videos once you drop `normal-questions.mp4` and `case-study.mp4` (or `.webm` equivalents) into `public/media/`.
+The Android demo frame on the landing page automatically switches from a static preview to a playable video once you drop `demo.mp4` (or `demo.webm`) into `public/media/`.
 
 ## Deploy
 
