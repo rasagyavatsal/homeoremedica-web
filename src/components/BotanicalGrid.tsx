@@ -1,50 +1,38 @@
 interface BotanicalGridProps {
-  cols?: number
-  rows?: number
   cellPx?: number
+  fadeBottom?: boolean
   className?: string
 }
 
 /**
- * Plain-DOM radial-fading editorial rule grid.
- * Drawn with real DOM lines (no ::before/::after or CSS masks) so Liquid Glass
- * lenses capture and bend the lines faithfully in WebGL2.
+ * Full-bleed edge-to-edge architectural grid rendered with tiled CSS linear gradients
+ * (no CSS masks or pseudo-elements) so Liquid Glass lenses refract it cleanly at any viewport width.
  */
 export function BotanicalGrid({
-  cols = 17,
-  rows = 11,
   cellPx = 44,
+  fadeBottom = false,
   className = '',
 }: BotanicalGridProps) {
-  const fade = (col: number, row: number) => {
-    const distance = Math.hypot(
-      (col - (cols - 1) / 2) / (cols / 2),
-      (row - (rows - 1) / 2) / (rows / 2),
-    )
-    return Math.min(1, Math.max(0, (1 - distance) / 0.52))
-  }
-
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none grid select-none ${className}`}
-      style={{ gridTemplateColumns: `repeat(${cols}, ${cellPx}px)` }}
+      className={`pointer-events-none select-none ${className}`}
+      style={{
+        backgroundImage:
+          'linear-gradient(to right, var(--hr-grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--hr-grid-line) 1px, transparent 1px)',
+        backgroundSize: `${cellPx}px ${cellPx}px`,
+        backgroundPosition: 'top center',
+      }}
     >
-      {Array.from({ length: cols * rows }, (_, i) => {
-        const col = i % cols
-        const row = Math.floor(i / cols)
-        const opacity = fade(col, row)
-        return (
-          <span
-            key={i}
-            className="relative block"
-            style={{ width: cellPx, height: cellPx, opacity }}
-          >
-            <span className="absolute inset-x-0 top-0 h-px bg-herb-700/12 dark:bg-herb-200/12" />
-            <span className="absolute inset-y-0 left-0 w-px bg-herb-700/12 dark:bg-herb-200/12" />
-          </span>
-        )
-      })}
+      {fadeBottom && (
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(to bottom, transparent 0%, transparent 45%, var(--hr-canvas) 100%)',
+          }}
+        />
+      )}
     </div>
   )
 }

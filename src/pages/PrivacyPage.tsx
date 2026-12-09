@@ -1,15 +1,8 @@
-import { BotanicalGrid } from '@/components/BotanicalGrid'
 import { CONTACT_EMAIL } from '@/data/content'
 
 export function PrivacyPage() {
   return (
-    <main className="relative isolate flex-1 overflow-x-clip px-5 pt-10 pb-20 md:px-8">
-      <BotanicalGrid
-        cols={15}
-        rows={7}
-        cellPx={44}
-        className="absolute -top-14 left-1/2 -z-10 -translate-x-1/2 opacity-75"
-      />
+    <main className="flex-1 px-5 pt-10 pb-20 md:px-8">
 
       <article className="mx-auto max-w-[44rem]">
         <header className="mb-9 border-b border-[var(--hr-border)] pb-7">
