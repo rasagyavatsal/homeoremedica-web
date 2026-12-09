@@ -42,14 +42,6 @@
   --herb-800: #243f2f;
   --herb-900: #1a2d22;
 
-  /* Ochre: practitioner notice badge. */
-  --ochre-100: #f5ead2;
-  --ochre-200: #e6d4ad;
-  --ochre-300: #e0c07a;
-  --ochre-600: #745310;
-  --ochre-800: #4a3b1a;
-  --ochre-900: #2c2310;
-
   --font-brand: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
@@ -74,10 +66,6 @@
   --color-accent-text: light-dark(var(--herb-700), var(--herb-300));
   --color-accent-soft: light-dark(var(--herb-50), var(--herb-900));
   --color-accent-border: light-dark(var(--herb-200), var(--herb-800));
-
-  --color-warning-bg: light-dark(var(--ochre-100), var(--ochre-900));
-  --color-warning-text: light-dark(var(--ochre-600), var(--ochre-300));
-  --color-warning-border: light-dark(var(--ochre-200), var(--ochre-800));
 
   --color-focus: light-dark(var(--herb-500), var(--herb-300));
 
@@ -499,7 +487,7 @@ a {
   background: var(--color-border-strong);
 }
 
-/* ---- Included Books & Practitioner Notice ------------------------------- */
+/* ---- Included Books ----------------------------------------------------- */
 
 .details {
   border-top: 1px solid var(--color-border);
@@ -530,47 +518,6 @@ a {
 }
 
 .book-title {
-  color: var(--color-text-muted);
-}
-
-.notice {
-  margin-top: 2.5rem;
-  padding: 1.5rem 2rem;
-  border-radius: 1rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-}
-
-.notice-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.625rem;
-  margin-bottom: 0.625rem;
-}
-
-.notice-badge {
-  display: inline-block;
-  padding: 0.15rem 0.5rem;
-  border-radius: 0.35rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  background: var(--color-warning-bg);
-  color: var(--color-warning-text);
-  border: 1px solid var(--color-warning-border);
-}
-
-.notice-sub {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--color-text-muted);
-}
-
-.notice p {
-  font-size: 0.875rem;
-  line-height: 1.6;
   color: var(--color-text-muted);
 }
 
