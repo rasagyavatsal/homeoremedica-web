@@ -1,16 +1,16 @@
 # HomeoRemedica
 
-Static site for <https://homeoremedica.com>, presenting the Android app along with the Privacy Policy and Terms of Use. The React web app is temporarily paused and preserved untouched on the `web-app` branch while development focuses on [homeoremedica-android](https://github.com/rasagyavatsal/homeoremedica-android) and [homeoremedica-server](https://github.com/rasagyavatsal/homeoremedica-server).
+Website for <https://homeoremedica.com>, presenting the Android app along with the Privacy Policy and Terms of Use. It is built with React 19, Vite, Tailwind CSS v4, and [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs). The full React web app is temporarily paused and preserved untouched on the `web-app` branch while development focuses on [homeoremedica-android](https://github.com/rasagyavatsal/homeoremedica-android) and [homeoremedica-server](https://github.com/rasagyavatsal/homeoremedica-server).
 
-## Preview
+## Develop
 
-Everything served to visitors lives under `public/` with no build step or npm dependencies. Run `npm run dev` to serve the site locally on `http://127.0.0.1:5173`.
+Install dependencies with `npm install` and run `npm run dev` to preview locally on `http://127.0.0.1:5173`. Run `npm run check` to type-check and produce the static bundle in `dist/`, including route entry HTML for `/privacy` and `/terms`.
 
-The Android demo frame on the landing page automatically switches from a static preview to a playable video once you drop `demo.mp4` (or `demo.webm`) into `public/media/`.
+The Android showcase on the landing page automatically switches from the static preview to a playable video once `demo.mp4` (or `demo.webm`) is placed in `public/media/`. Components under `src/components/liquid-glass/` are copied verbatim from Liquid Glass UI and customized only through props and classes.
 
 ## Deploy
 
-Run `npm run deploy` to publish `public/` to production Firebase Hosting (`homeoremedica`), or set `GCP_PROJECT=homeoremedica-dev-1` for the dev site. Merging release-please's pull request on `main` tags a release and triggers `.github/workflows/deploy.yml` for production, while pushes to `branch` deploy to dev; see `homeoremedica-server`'s README for the Firebase projects and Workload Identity configuration.
+Run `npm run check` followed by `npm run deploy` to publish `dist/` to production Firebase Hosting (`homeoremedica`), or set `GCP_PROJECT=homeoremedica-dev-1` for the dev site. Merging release-please's pull request on `main` tags a release and runs `.github/workflows/deploy.yml` for production, while pushes to `branch` deploy to dev; see `homeoremedica-server`'s README for the Firebase projects and Workload Identity configuration.
 
 ## License
 
