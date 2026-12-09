@@ -13,7 +13,6 @@ export function App() {
   return (
     <>
       <SiteHeader
-        route={route}
         onNavigate={navigate}
         dark={dark}
         onToggleTheme={toggleTheme}
