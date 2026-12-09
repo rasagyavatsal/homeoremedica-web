@@ -226,6 +226,7 @@ a {
 
 .landing-main {
   flex: 1;
+  min-height: calc(100dvh - 4.5rem);
   display: flex;
   align-items: center;
 }
@@ -234,8 +235,8 @@ a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: 1.1fr 0.9fr;
-  gap: 2rem clamp(2.5rem, 5vw, 5rem);
-  padding-block: 1rem 2rem;
+  gap: 2.25rem clamp(2.5rem, 5vw, 5rem);
+  padding-block: 2rem 2.5rem;
 }
 
 .hero-copy {
@@ -331,7 +332,7 @@ a {
 }
 
 .android-frame {
-  width: clamp(17.5rem, 24.5vw, 19.25rem);
+  width: clamp(18rem, 26vw, 20rem);
   max-width: 100%;
   padding: 0.7rem;
   border-radius: 2.5rem;
@@ -539,7 +540,7 @@ a {
 .site-footer {
   background: var(--color-surface);
   border-top: 1px solid var(--color-border);
-  padding-block: 1.25rem;
+  padding-block: 1.75rem;
 }
 
 .footer-inner {
