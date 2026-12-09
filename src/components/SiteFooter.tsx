@@ -1,6 +1,6 @@
 import type { MouseEvent } from 'react'
 
-import { GlassButtonGroup, GlassButtonGroupItem } from '@/components/liquid-glass/glass-button-group'
+import { GlassButton } from '@/components/liquid-glass/glass-button'
 import { BrandMark, BrandWordmark } from '@/components/BrandMark'
 import { CONTACT_EMAIL } from '@/data/content'
 import type { RoutePath } from '@/lib/router'
@@ -15,6 +15,8 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
     event.preventDefault()
     onNavigate(to)
   }
+
+  const linkClass = 'bg-paper-0 text-paper-900 dark:bg-paper-850 dark:text-paper-100'
 
   return (
     <footer className="border-t border-[var(--hr-border)] bg-[var(--hr-surface)] py-7">
@@ -33,28 +35,23 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
           </p>
         </div>
 
-        <GlassButtonGroup
-          aria-label="Footer links"
-          size="sm"
-          material="tinted"
-          className="bg-paper-0 text-paper-900 dark:bg-paper-850 dark:text-paper-100"
-        >
-          <GlassButtonGroupItem asChild>
+        <nav aria-label="Footer links" className="flex flex-wrap items-center gap-2.5">
+          <GlassButton asChild size="sm" material="tinted" className={linkClass}>
             <a href="/privacy" onClick={handleLink('/privacy')} className="no-underline">
               Privacy Policy
             </a>
-          </GlassButtonGroupItem>
-          <GlassButtonGroupItem asChild>
+          </GlassButton>
+          <GlassButton asChild size="sm" material="tinted" className={linkClass}>
             <a href="/terms" onClick={handleLink('/terms')} className="no-underline">
               Terms of Use
             </a>
-          </GlassButtonGroupItem>
-          <GlassButtonGroupItem asChild>
+          </GlassButton>
+          <GlassButton asChild size="sm" material="tinted" className={linkClass}>
             <a href={`mailto:${CONTACT_EMAIL}`} className="no-underline">
               Contact
             </a>
-          </GlassButtonGroupItem>
-        </GlassButtonGroup>
+          </GlassButton>
+        </nav>
       </div>
     </footer>
   )
