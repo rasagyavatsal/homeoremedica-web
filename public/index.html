@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141412" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="A calm Android reference for qualified homeopathy practitioners. Compare seven classical materia medica books and two repertories, cited to the original passage."
+    />
+    <meta property="og:title" content="HomeoRemedica — AI for Homeopathy" />
+    <meta
+      property="og:description"
+      content="Ask in plain language or describe a full case on Android—compare Kent, Boericke, Clarke, Allen, and Hahnemann side by side, cited to the original passage."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://homeoremedica.com" />
+    <link rel="canonical" href="https://homeoremedica.com" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%233d6b4f'/%3E%3Cpath d='M5.35 19.5Q5.06 19.5 5.06 19.29Q5.06 19.06 5.48 19L5.9 18.94Q6.35 18.88 6.53 18.72Q6.71 18.56 6.79 18.12L9.62 5.88Q9.73 5.44 9.62 5.29Q9.52 5.15 9.1 5.06L8.69 4.98Q8.42 4.92 8.42 4.75Q8.42 4.5 8.79 4.5H12.54Q12.83 4.5 12.83 4.73Q12.83 4.96 12.46 5L11.96 5.06Q11.5 5.12 11.33 5.29Q11.17 5.46 11.06 5.9L9.85 11.12Q9.79 11.42 10.08 11.42H14.21Q14.5 11.42 14.56 11.12L15.77 5.9Q15.88 5.46 15.77 5.29Q15.67 5.12 15.25 5.06L14.79 5Q14.5 4.98 14.5 4.75Q14.5 4.5 14.9 4.5H18.65Q18.94 4.5 18.94 4.71Q18.94 4.94 18.52 5L18.1 5.06Q17.65 5.12 17.48 5.28Q17.31 5.44 17.21 5.88L14.38 18.12Q14.29 18.56 14.39 18.71Q14.48 18.85 14.9 18.94L15.31 19.02Q15.58 19.08 15.58 19.25Q15.58 19.5 15.21 19.5H11.46Q11.17 19.5 11.17 19.27Q11.17 19.04 11.54 19L12.04 18.94Q12.5 18.88 12.68 18.71Q12.85 18.54 12.94 18.1L14.27 12.33Q14.33 12.04 14.06 12.04H9.94Q9.62 12.04 9.56 12.33L8.23 18.1Q8.15 18.54 8.24 18.71Q8.33 18.88 8.75 18.94L9.21 19Q9.5 19.02 9.5 19.25Q9.5 19.5 9.1 19.5Z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <title>HomeoRemedica — AI for Homeopathy</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script>
+      try {
+        const theme = localStorage.getItem('homeoremedica.theme')
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme
+          for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+            meta.content = theme === 'dark' ? '#141412' : '#f7f5f0'
+          }
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="wrap site-header">
+      <a href="/" class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="var(--color-accent)" />
+          <path
+            d="M5.35 19.5Q5.06 19.5 5.06 19.29Q5.06 19.06 5.48 19L5.9 18.94Q6.35 18.88 6.53 18.72Q6.71 18.56 6.79 18.12L9.62 5.88Q9.73 5.44 9.62 5.29Q9.52 5.15 9.1 5.06L8.69 4.98Q8.42 4.92 8.42 4.75Q8.42 4.5 8.79 4.5H12.54Q12.83 4.5 12.83 4.73Q12.83 4.96 12.46 5L11.96 5.06Q11.5 5.12 11.33 5.29Q11.17 5.46 11.06 5.9L9.85 11.12Q9.79 11.42 10.08 11.42H14.21Q14.5 11.42 14.56 11.12L15.77 5.9Q15.88 5.46 15.77 5.29Q15.67 5.12 15.25 5.06L14.79 5Q14.5 4.98 14.5 4.75Q14.5 4.5 14.9 4.5H18.65Q18.94 4.5 18.94 4.71Q18.94 4.94 18.52 5L18.1 5.06Q17.65 5.12 17.48 5.28Q17.31 5.44 17.21 5.88L14.38 18.12Q14.29 18.56 14.39 18.71Q14.48 18.85 14.9 18.94L15.31 19.02Q15.58 19.08 15.58 19.25Q15.58 19.5 15.21 19.5H11.46Q11.17 19.5 11.17 19.27Q11.17 19.04 11.54 19L12.04 18.94Q12.5 18.88 12.68 18.71Q12.85 18.54 12.94 18.1L14.27 12.33Q14.33 12.04 14.06 12.04H9.94Q9.62 12.04 9.56 12.33L8.23 18.1Q8.15 18.54 8.24 18.71Q8.33 18.88 8.75 18.94L9.21 19Q9.5 19.02 9.5 19.25Q9.5 19.5 9.1 19.5Z"
+            fill="var(--color-text-on-accent)"
+          />
+        </svg>
+        <span class="brand-name"><em>Homeo</em>Remedica</span>
+      </a>
+      <nav class="header-nav" aria-label="Site links">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <button type="button" class="icon-button" data-theme-toggle aria-label="Switch theme">
+          <svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" hidden>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="wrap hero">
+        <svg class="hero-badge" viewBox="0 0 24 24" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="var(--color-accent)" />
+          <path
+            d="M5.35 19.5Q5.06 19.5 5.06 19.29Q5.06 19.06 5.48 19L5.9 18.94Q6.35 18.88 6.53 18.72Q6.71 18.56 6.79 18.12L9.62 5.88Q9.73 5.44 9.62 5.29Q9.52 5.15 9.1 5.06L8.69 4.98Q8.42 4.92 8.42 4.75Q8.42 4.5 8.79 4.5H12.54Q12.83 4.5 12.83 4.73Q12.83 4.96 12.46 5L11.96 5.06Q11.5 5.12 11.33 5.29Q11.17 5.46 11.06 5.9L9.85 11.12Q9.79 11.42 10.08 11.42H14.21Q14.5 11.42 14.56 11.12L15.77 5.9Q15.88 5.46 15.77 5.29Q15.67 5.12 15.25 5.06L14.79 5Q14.5 4.98 14.5 4.75Q14.5 4.5 14.9 4.5H18.65Q18.94 4.5 18.94 4.71Q18.94 4.94 18.52 5L18.1 5.06Q17.65 5.12 17.48 5.28Q17.31 5.44 17.21 5.88L14.38 18.12Q14.29 18.56 14.39 18.71Q14.48 18.85 14.9 18.94L15.31 19.02Q15.58 19.08 15.58 19.25Q15.58 19.5 15.21 19.5H11.46Q11.17 19.5 11.17 19.27Q11.17 19.04 11.54 19L12.04 18.94Q12.5 18.88 12.68 18.71Q12.85 18.54 12.94 18.1L14.27 12.33Q14.33 12.04 14.06 12.04H9.94Q9.62 12.04 9.56 12.33L8.23 18.1Q8.15 18.54 8.24 18.71Q8.33 18.88 8.75 18.94L9.21 19Q9.5 19.02 9.5 19.25Q9.5 19.5 9.1 19.5Z"
+            fill="var(--color-text-on-accent)"
+          />
+        </svg>
+        <h1>AI for <em>Homeopathy</em></h1>
+        <p class="hero-lead">
+          A calm Android reference for qualified practitioners. Ask in plain language or describe a full case—compare
+          Kent, Boericke, Clarke, Allen, and Hahnemann side by side, cited to the original passage.
+        </p>
+        <div class="hero-cta">
+          <a
+            href="https://play.google.com/store/apps/details?id=com.rasagyavatsal.homeoremedica"
+            class="play-button"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm11.244 11.244l2.313 2.313-10.97 6.322 8.657-8.635zm3.54-3.54l2.587 1.491c.69.398.69 1.584 0 1.982l-2.587 1.491-2.523-2.482 2.523-2.482zM6.197 2.307l10.97 6.322-2.313 2.313L6.197 2.307z"
+              />
+            </svg>
+            <span class="play-button-text">
+              <span class="play-button-sub">Free for Android</span>
+              <span class="play-button-main">Download on Google Play</span>
+            </span>
+          </a>
+          <p class="hero-meta">Optional sign-in · Light &amp; dark themes · Zero ads</p>
+        </div>
+      </section>
+
+      <section class="showcase" aria-labelledby="showcase-heading">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">See it in action</p>
+            <h2 id="showcase-heading">From quick questions to <em>full cases</em></h2>
+          </div>
+
+          <div class="video-grid">
+            <div class="video-card">
+              <div class="android-frame">
+                <div class="android-screen" data-video-slot="normal-questions">
+                  <video
+                    class="demo-video"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    poster="/media/poster-questions.svg"
+                    aria-label="Normal questions walkthrough on Android"
+                  >
+                    <source src="/media/normal-questions.mp4" type="video/mp4" />
+                    <source src="/media/normal-questions.webm" type="video/webm" />
+                  </video>
+                  <div class="demo-fallback" aria-hidden="true">
+                    <div class="phone-status">
+                      <span>9:30</span>
+                      <span class="phone-camera"></span>
+                      <span>5G</span>
+                    </div>
+                    <div class="phone-topbar">
+                      <span>☰</span>
+                      <span class="phone-topbar-title">Compare Bryonia and Rhus tox</span>
+                    </div>
+                    <div class="phone-body">
+                      <div class="phone-user-bubble">Compare Bryonia and Rhus tox for joint pains</div>
+                      <div class="phone-book-section">
+                        <div class="phone-book-heading">Boericke’s Materia Medica</div>
+                        <p>
+                          <strong>Bryonia:</strong> Stitching, tearing joint pains worse from least motion; better from
+                          rest and pressure <span class="phone-cite">1</span>.
+                        </p>
+                        <p>
+                          <strong>Rhus tox:</strong> Stiff and painful on first movement, relieved by continued motion
+                          and warmth <span class="phone-cite">2</span>.
+                        </p>
+                      </div>
+                      <div class="phone-book-section">
+                        <div class="phone-book-heading">Allen’s Keynotes</div>
+                        <p>
+                          Bryonia lies on the painful side <span class="phone-cite">3</span>; Rhus tox grows restless
+                          from stiffness <span class="phone-cite">4</span>.
+                        </p>
+                      </div>
+                      <span class="phone-refs-pill">6 references</span>
+                    </div>
+                    <div class="phone-gesture-bar"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="video-caption">
+                <span class="video-label">01 · Normal questions</span>
+                <h3>Normal questions</h3>
+                <p>
+                  Ask about a remedy, keynote, or comparison and read what each classical book says, section by section.
+                </p>
+              </div>
+            </div>
+
+            <div class="video-card">
+              <div class="android-frame">
+                <div class="android-screen" data-video-slot="case-study">
+                  <video
+                    class="demo-video"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    poster="/media/poster-case-study.svg"
+                    aria-label="Comprehensive case study walkthrough on Android"
+                  >
+                    <source src="/media/case-study.mp4" type="video/mp4" />
+                    <source src="/media/case-study.webm" type="video/webm" />
+                  </video>
+                  <div class="demo-fallback" aria-hidden="true">
+                    <div class="phone-status">
+                      <span>9:30</span>
+                      <span class="phone-camera"></span>
+                      <span>5G</span>
+                    </div>
+                    <div class="phone-topbar">
+                      <span>☰</span>
+                      <span class="phone-topbar-title">Burning stomach pain, 52F</span>
+                    </div>
+                    <div class="phone-body">
+                      <div class="phone-book-section">
+                        <div class="phone-book-heading">Kent’s Repertory</div>
+                        <p>
+                          <strong>Arsenicum album:</strong> burning stomach pain <span class="phone-cite">1</span>,
+                          anxious restlessness <span class="phone-cite">2</span>, thirst for small sips
+                          <span class="phone-cite">3</span>, worse after midnight <span class="phone-cite">4</span>.
+                        </p>
+                        <p>
+                          <strong>Phosphorus:</strong> burning stomach pain <span class="phone-cite">1</span>, anxiety
+                          at night <span class="phone-cite">2</span>.
+                        </p>
+                      </div>
+                      <div class="phone-book-section">
+                        <div class="phone-book-heading">Boericke’s Repertory</div>
+                        <p>
+                          <strong>Arsenicum, Carbo veg., Lycopodium:</strong> burning gastralgia with restlessness
+                          <span class="phone-cite">5</span>.
+                        </p>
+                      </div>
+                      <div class="phone-book-section">
+                        <div class="phone-book-heading">Clarke’s Dictionary</div>
+                        <p>
+                          Burning pains relieved by warmth under Arsenicum <span class="phone-cite">6</span> and
+                          Phosphorus <span class="phone-cite">7</span>.
+                        </p>
+                      </div>
+                      <span class="phone-refs-pill">12 references</span>
+                    </div>
+                    <div class="phone-gesture-bar"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="video-caption">
+                <span class="video-label">02 · Case study</span>
+                <h3>Comprehensive case study</h3>
+                <p>
+                  Describe a full case directly in chat. Repertorised in Kent &amp; Boericke and compared book by
+                  book—without picking a remedy for you.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap details" aria-labelledby="books-heading">
+        <p id="books-heading" class="eyebrow">Included books &amp; repertories</p>
+        <ul class="books-list">
+          <li><span class="book-author">Kent</span><span class="book-title">— Repertory of the Homoeopathic Materia Medica</span></li>
+          <li><span class="book-author">Boericke</span><span class="book-title">— Clinical Repertory</span></li>
+          <li><span class="book-author">Clarke</span><span class="book-title">— A Dictionary of Practical Materia Medica</span></li>
+          <li><span class="book-author">Kent</span><span class="book-title">— Lectures on Homoeopathic Materia Medica</span></li>
+          <li><span class="book-author">Boericke</span><span class="book-title">— Homoeopathic Materia Medica</span></li>
+          <li><span class="book-author">Allen</span><span class="book-title">— Keynotes and Characteristics</span></li>
+          <li><span class="book-author">Allen</span><span class="book-title">— The Materia Medica of the Nosodes</span></li>
+          <li><span class="book-author">Hahnemann</span><span class="book-title">— Materia Medica Pura</span></li>
+          <li><span class="book-author">Hahnemann</span><span class="book-title">— Organon of Medicine</span></li>
+        </ul>
+
+        <aside class="notice" aria-label="Practitioner notice">
+          <div class="notice-meta">
+            <span class="notice-badge">For practitioners</span>
+            <span class="notice-sub">Historical reference · Not medical advice</span>
+          </div>
+          <p>
+            HomeoRemedica is a reference tool for qualified homeopathy practitioners, not for patients or
+            self-treatment. Answers are generated by AI from historical public-domain texts and can contain
+            mistakes—always verify against the cited passages. Do not enter patient-identifying details.
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <a href="/" class="brand">
+            <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+              <rect width="24" height="24" rx="6" fill="var(--color-accent)" />
+              <path
+                d="M5.35 19.5Q5.06 19.5 5.06 19.29Q5.06 19.06 5.48 19L5.9 18.94Q6.35 18.88 6.53 18.72Q6.71 18.56 6.79 18.12L9.62 5.88Q9.73 5.44 9.62 5.29Q9.52 5.15 9.1 5.06L8.69 4.98Q8.42 4.92 8.42 4.75Q8.42 4.5 8.79 4.5H12.54Q12.83 4.5 12.83 4.73Q12.83 4.96 12.46 5L11.96 5.06Q11.5 5.12 11.33 5.29Q11.17 5.46 11.06 5.9L9.85 11.12Q9.79 11.42 10.08 11.42H14.21Q14.5 11.42 14.56 11.12L15.77 5.9Q15.88 5.46 15.77 5.29Q15.67 5.12 15.25 5.06L14.79 5Q14.5 4.98 14.5 4.75Q14.5 4.5 14.9 4.5H18.65Q18.94 4.5 18.94 4.71Q18.94 4.94 18.52 5L18.1 5.06Q17.65 5.12 17.48 5.28Q17.31 5.44 17.21 5.88L14.38 18.12Q14.29 18.56 14.39 18.71Q14.48 18.85 14.9 18.94L15.31 19.02Q15.58 19.08 15.58 19.25Q15.58 19.5 15.21 19.5H11.46Q11.17 19.5 11.17 19.27Q11.17 19.04 11.54 19L12.04 18.94Q12.5 18.88 12.68 18.71Q12.85 18.54 12.94 18.1L14.27 12.33Q14.33 12.04 14.06 12.04H9.94Q9.62 12.04 9.56 12.33L8.23 18.1Q8.15 18.54 8.24 18.71Q8.33 18.88 8.75 18.94L9.21 19Q9.5 19.02 9.5 19.25Q9.5 19.5 9.1 19.5Z"
+                fill="var(--color-text-on-accent)"
+              />
+            </svg>
+            <span class="brand-name"><em>Homeo</em>Remedica</span>
+          </a>
+          <p>Classical materia medica &amp; repertories for Android.</p>
+        </div>
+        <div class="footer-links">
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Use</a>
+          <a href="mailto:rasagyavatsal16@gmail.com">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/site.js" defer></script>
+  </body>
+</html>
