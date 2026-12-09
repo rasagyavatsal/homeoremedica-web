@@ -100,6 +100,9 @@ html {
 
 body {
   margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   background: var(--color-canvas);
   color: var(--color-text);
   font-family: var(--font-ui);
@@ -114,7 +117,9 @@ h2,
 h3,
 p,
 ul,
-ol {
+ol,
+dl,
+dd {
   margin: 0;
 }
 
@@ -219,15 +224,24 @@ a {
 
 /* ---- Hero & Mobile Showcase --------------------------------------------- */
 
+.landing-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2.5rem clamp(2.5rem, 5vw, 5rem);
-  align-items: center;
-  padding-block: 2rem 4rem;
+  grid-template-rows: 1.1fr 0.9fr;
+  gap: 2rem clamp(2.5rem, 5vw, 5rem);
+  padding-block: 1rem 2rem;
 }
 
 .hero-copy {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
   text-align: left;
 }
 
@@ -309,6 +323,9 @@ a {
 }
 
 .hero-showcase {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
   display: flex;
   justify-content: flex-end;
 }
@@ -322,7 +339,7 @@ a {
 }
 
 .android-frame {
-  width: clamp(18.5rem, 28vw, 20.5rem);
+  width: clamp(17.5rem, 24.5vw, 19.25rem);
   max-width: 100%;
   padding: 0.7rem;
   border-radius: 2.5rem;
@@ -487,37 +504,32 @@ a {
   background: var(--color-border-strong);
 }
 
-/* ---- Included Books ----------------------------------------------------- */
+/* ---- Included Books (inside Hero) --------------------------------------- */
 
-.details {
+.hero-books {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  max-width: 38rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--color-border);
-  padding-block: 3.25rem 3.5rem;
 }
 
 .books-list {
-  list-style: none;
-  padding: 0;
-  margin-top: 1.25rem;
+  margin-top: 0.875rem;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem 2.25rem;
-  font-size: 0.9375rem;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.5rem 1.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
 }
 
-.books-list li {
-  padding-block: 0.375rem;
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-}
-
-.book-author {
+.books-list dt {
   font-weight: 500;
   color: var(--color-accent-text);
-  flex: none;
 }
 
-.book-title {
+.books-list dd {
   color: var(--color-text-muted);
 }
 
@@ -526,7 +538,7 @@ a {
 .site-footer {
   background: var(--color-surface);
   border-top: 1px solid var(--color-border);
-  padding-block: 2rem;
+  padding-block: 1.25rem;
 }
 
 .footer-inner {
@@ -627,16 +639,24 @@ a {
 
 /* ---- Responsive & Motion ------------------------------------------------ */
 
-@media (max-width: 60rem) {
-  .books-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 52rem) {
+  .landing-main {
+    display: block;
+  }
+
   .hero {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 2.5rem;
     padding-block: 1.75rem 3rem;
+  }
+
+  .hero-copy,
+  .hero-showcase,
+  .hero-books {
+    grid-column: 1;
+    grid-row: auto;
+    align-self: auto;
   }
 
   .hero-copy {
@@ -656,7 +676,13 @@ a {
   }
 
   .android-frame {
-    width: min(100%, 20.5rem);
+    width: min(100%, 20rem);
+  }
+
+  .hero-books {
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
   }
 }
 
@@ -664,9 +690,16 @@ a {
   .wrap {
     padding-inline: 1.25rem;
   }
+}
 
+@media (max-width: 30rem) {
   .books-list {
     grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .books-list dd + dt {
+    margin-top: 0.625rem;
   }
 }
 
