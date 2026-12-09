@@ -1,0 +1,63 @@
+import { useCallback, useEffect, useState } from 'react'
+
+export type RoutePath = '/' | '/privacy' | '/terms'
+
+export function normalizeRoute(pathname: string): RoutePath {
+  const cleaned = pathname.replace(/\/+$/, '') || '/'
+  if (cleaned === '/privacy') return '/privacy'
+  if (cleaned === '/terms') return '/terms'
+  return '/'
+}
+
+const ROUTE_META: Record<RoutePath, { title: string; description: string; canonical: string }> = {
+  '/': {
+    title: 'HomeoRemedica — AI for Homeopathy',
+    description:
+      'A reference tool for homeopathy doctors and practitioners, built on classical materia medica and repertories.',
+    canonical: 'https://homeoremedica.com',
+  },
+  '/privacy': {
+    title: 'Privacy Policy · HomeoRemedica',
+    description: 'Privacy Policy for HomeoRemedica.',
+    canonical: 'https://homeoremedica.com/privacy',
+  },
+  '/terms': {
+    title: 'Terms of Use · HomeoRemedica',
+    description: 'Terms of Use for HomeoRemedica.',
+    canonical: 'https://homeoremedica.com/terms',
+  },
+}
+
+export function useRoute() {
+  const [route, setRoute] = useState<RoutePath>(() => normalizeRoute(window.location.pathname))
+
+  useEffect(() => {
+    const onPopState = () => {
+      setRoute(normalizeRoute(window.location.pathname))
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  useEffect(() => {
+    const meta = ROUTE_META[route]
+    document.title = meta.title
+    const desc = document.querySelector('meta[name="description"]')
+    if (desc) desc.setAttribute('content', meta.description)
+    const canonical = document.querySelector('link[rel="canonical"]')
+    if (canonical) canonical.setAttribute('href', meta.canonical)
+  }, [route])
+
+  const navigate = useCallback((to: RoutePath) => {
+    if (normalizeRoute(window.location.pathname) === to) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    window.history.pushState({}, '', to)
+    setRoute(to)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [])
+
+  return { route, navigate }
+}
