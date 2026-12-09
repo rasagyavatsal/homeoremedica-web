@@ -243,13 +243,6 @@ a {
   text-align: left;
 }
 
-.hero-badge {
-  width: 3rem;
-  height: 3rem;
-  margin: 0 0 1.25rem;
-  display: block;
-}
-
 .hero h1 {
   font-family: var(--font-brand);
   font-size: clamp(2.85rem, 5.5vw, 4.75rem);
@@ -701,10 +694,6 @@ a {
 
   .hero-copy {
     text-align: center;
-  }
-
-  .hero-badge {
-    margin-inline: auto;
   }
 
   .hero-lead {
