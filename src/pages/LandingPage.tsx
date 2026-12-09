@@ -8,15 +8,7 @@ import { INCLUDED_BOOKS, PLAY_STORE_URL } from '@/data/content'
 
 export function LandingPage() {
   return (
-    <main className="relative flex flex-1 min-h-[calc(100dvh-4.75rem)] items-center">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-24 -z-20 h-[48rem]"
-        style={{
-          background:
-            'radial-gradient(ellipse 42% 46% at 28% 40%, color-mix(in srgb, var(--hr-accent) 14%, transparent), transparent 72%), radial-gradient(ellipse 38% 44% at 74% 48%, color-mix(in srgb, var(--hr-border-strong) 34%, transparent), transparent 70%)',
-        }}
-      />
+    <main className="flex flex-1 min-h-[calc(100dvh-4.75rem)] items-center">
 
       <section className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-5 py-8 md:px-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[1.05fr_0.95fr] lg:gap-x-[clamp(2.5rem,5vw,5rem)] lg:gap-y-8 lg:py-10">
         <div className="flex flex-col items-center text-center lg:col-start-1 lg:row-start-1 lg:items-start lg:self-end lg:text-left">

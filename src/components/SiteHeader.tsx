@@ -59,8 +59,8 @@ export function SiteHeader({
         <GlassButtonGroup
           aria-label="Site links"
           size={controlSize}
-          material="clear"
-          tint={0.45}
+          material="tinted"
+          className="bg-paper-0 text-paper-900 dark:bg-paper-850 dark:text-paper-100"
         >
           <GlassButtonGroupItem
             asChild
@@ -92,11 +92,10 @@ export function SiteHeader({
 
         <GlassButton
           size={controlSize}
-          material="clear"
-          tint={0.45}
+          material="tinted"
           aria-label={themeLabel}
           title={themeLabel}
-          className={compact ? 'w-8 !px-0' : 'w-10 !px-0'}
+          className={`${compact ? 'w-8' : 'w-10'} !px-0 bg-paper-0 text-paper-900 dark:bg-paper-850 dark:text-paper-100`}
           onPointerEnter={(event) => onWarmThemeSweep(event.currentTarget)}
           onClick={(event) => onToggleTheme(event.currentTarget)}
         >

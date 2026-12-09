@@ -71,7 +71,6 @@
   --hr-phone-bg: #ffffff;
   --hr-phone-surface: #fbfaf6;
   --hr-phone-bubble: #f0ede5;
-  --hr-grid-line: rgba(48, 85, 63, 0.085);
 }
 
 :root.dark,
@@ -97,7 +96,6 @@
   --hr-phone-bg: #181816;
   --hr-phone-surface: #1f1e1b;
   --hr-phone-bubble: #2c2a26;
-  --hr-grid-line: rgba(188, 212, 193, 0.085);
 }
 
 html {
