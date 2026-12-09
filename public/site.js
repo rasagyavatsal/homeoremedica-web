@@ -30,8 +30,8 @@
       btn.setAttribute('title', dark ? 'Switch to light theme' : 'Switch to dark theme')
       const sun = btn.querySelector('[data-icon-sun]')
       const moon = btn.querySelector('[data-icon-moon]')
-      if (sun) sun.hidden = !dark
-      if (moon) moon.hidden = dark
+      if (sun) sun.toggleAttribute('hidden', !dark)
+      if (moon) moon.toggleAttribute('hidden', dark)
     }
   }
 
