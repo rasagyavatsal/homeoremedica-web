@@ -4,12 +4,14 @@ import { GlassButton } from '@/components/liquid-glass/glass-button'
 import { BrandMark, BrandWordmark } from '@/components/BrandMark'
 import { CONTACT_EMAIL } from '@/data/content'
 import type { RoutePath } from '@/lib/router'
+import type { Theme } from '@/lib/theme'
 
 interface SiteFooterProps {
   onNavigate: (to: RoutePath) => void
+  theme: Theme
 }
 
-export function SiteFooter({ onNavigate }: SiteFooterProps) {
+export function SiteFooter({ onNavigate, theme }: SiteFooterProps) {
   const handleLink = (to: RoutePath) => (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
     event.preventDefault()
@@ -36,17 +38,17 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
         </div>
 
         <nav aria-label="Footer links" className="flex flex-wrap items-center gap-2.5">
-          <GlassButton asChild size="sm" material="tinted" className={linkClass}>
+          <GlassButton key={`privacy-${theme}`} asChild size="sm" material="tinted" className={linkClass}>
             <a href="/privacy" onClick={handleLink('/privacy')} className="no-underline">
               Privacy Policy
             </a>
           </GlassButton>
-          <GlassButton asChild size="sm" material="tinted" className={linkClass}>
+          <GlassButton key={`terms-${theme}`} asChild size="sm" material="tinted" className={linkClass}>
             <a href="/terms" onClick={handleLink('/terms')} className="no-underline">
               Terms of Use
             </a>
           </GlassButton>
-          <GlassButton asChild size="sm" material="tinted" className={linkClass}>
+          <GlassButton key={`contact-${theme}`} asChild size="sm" material="tinted" className={linkClass}>
             <a href={`mailto:${CONTACT_EMAIL}`} className="no-underline">
               Contact
             </a>

@@ -5,20 +5,22 @@ import type { MouseEvent } from 'react'
 import { GlassButton } from '@/components/liquid-glass/glass-button'
 import { BrandMark, BrandWordmark } from '@/components/BrandMark'
 import type { RoutePath } from '@/lib/router'
+import type { Theme } from '@/lib/theme'
 
 interface SiteHeaderProps {
   onNavigate: (to: RoutePath) => void
-  dark: boolean
+  theme: Theme
   onToggleTheme: (button: Element) => void
   onWarmThemeSweep: (button: Element) => void
 }
 
 export function SiteHeader({
   onNavigate,
-  dark,
+  theme,
   onToggleTheme,
   onWarmThemeSweep,
 }: SiteHeaderProps) {
+  const dark = theme === 'dark'
   const handleHome = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
     event.preventDefault()
@@ -38,17 +40,20 @@ export function SiteHeader({
         <BrandWordmark />
       </a>
 
-      <GlassButton
-        size="md"
-        material="tinted"
-        aria-label={themeLabel}
-        title={themeLabel}
-        className="w-10 !px-0 bg-paper-0 text-paper-900 dark:bg-paper-850 dark:text-paper-100"
-        onPointerEnter={(event) => onWarmThemeSweep(event.currentTarget)}
-        onClick={(event) => onToggleTheme(event.currentTarget)}
-      >
-        <HugeiconsIcon icon={dark ? Sun03Icon : Moon02Icon} />
-      </GlassButton>
+      <span data-sweep-keep="" className="inline-flex">
+        <GlassButton
+          key={theme}
+          size="md"
+          material="tinted"
+          aria-label={themeLabel}
+          title={themeLabel}
+          className="w-10 !px-0 bg-paper-0 text-paper-900 dark:bg-paper-850 dark:text-paper-100"
+          onPointerEnter={(event) => onWarmThemeSweep(event.currentTarget)}
+          onClick={(event) => onToggleTheme(event.currentTarget)}
+        >
+          <HugeiconsIcon icon={dark ? Sun03Icon : Moon02Icon} />
+        </GlassButton>
+      </span>
     </header>
   )
 }

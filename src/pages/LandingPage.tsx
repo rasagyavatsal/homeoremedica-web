@@ -5,8 +5,13 @@ import { GlassButton } from '@/components/liquid-glass/glass-button'
 import { GlassCard } from '@/components/liquid-glass/glass-card'
 import { AndroidShowcase } from '@/components/AndroidShowcase'
 import { INCLUDED_BOOKS, PLAY_STORE_URL } from '@/data/content'
+import type { Theme } from '@/lib/theme'
 
-export function LandingPage() {
+interface LandingPageProps {
+  theme: Theme
+}
+
+export function LandingPage({ theme }: LandingPageProps) {
   return (
     <main className="flex flex-1 min-h-[calc(100dvh-4.75rem)] items-center">
 
@@ -22,6 +27,7 @@ export function LandingPage() {
 
           <div className="mt-7 flex flex-col items-center gap-2.5 lg:items-start">
             <GlassButton
+              key={theme}
               asChild
               material="tinted"
               size="lg"
@@ -43,6 +49,7 @@ export function LandingPage() {
         </div>
 
         <GlassCard
+          key={theme}
           role="region"
           aria-labelledby="books-heading"
           className="mx-auto w-full max-w-[30rem] rounded-[24px] p-5.5 sm:p-6 lg:col-start-1 lg:row-start-2 lg:mx-0 lg:max-w-[38rem] lg:self-start"
